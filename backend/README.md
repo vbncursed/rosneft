@@ -148,7 +148,7 @@ for m in pkg proto services/*; do (cd $m && GOWORK=off go list -m -u \
 | `github.com/spf13/viper` | v1.21.0 | all services | Layered config (flag > env > default) |
 | `github.com/jackc/pgx/v5` | v5.13.0 | pkg, auth, audit, catalog, content, passkey, twofa | Postgres driver + pool |
 | `github.com/pressly/goose/v3` | v3.30.2 | auth, audit, catalog, content, passkey, twofa | Embedded SQL migrations |
-| `github.com/redis/go-redis/v9` | v9.24.0 | pkg, auth, mesh, passkey, twofa | Streams (mesh) / sessions / ceremony + rate-limit state |
+| `github.com/redis/go-redis/v9` | v9.24.1 | pkg, auth, mesh, passkey, twofa | Streams (mesh) / sessions / ceremony + rate-limit state |
 | `github.com/prometheus/client_golang` | v1.25.0 | pkg, auth, mesh, twofa, upload | `/metrics` exposition |
 | `github.com/gojuno/minimock/v3` | v3.4.7 | all services (test) | Generated interface mocks |
 | `github.com/stretchr/testify` | v1.12.1 | all (test) | `suite` grouping only |
@@ -172,6 +172,12 @@ build incompatibility that kept Goose v3.30.0 on interpolate v0.0.2.
 | `mesh-service` | `qmuntal/gltf` v0.29.0 (GLB writer) |
 | `upload-service` | — |
 | `asset-service` | — (does not import `proto`; HTTP-only) |
+
+### 2026-11-30 refresh (Go modules)
+
+Updated `go-redis/v9` from v9.24.0 to v9.24.1 in every module that uses it.
+Checked existing direct and indirect requirements in all 12 modules against
+their latest versions; the remaining requirements and Go 1.27.4 stay unchanged.
 
 ### 2026-11-27 refresh (Go modules)
 
