@@ -20,18 +20,18 @@ func RunServe(ctx context.Context, cfg config.Config) error {
 	rootCtx, stop := signal.NotifyContext(ctx, syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 
+	pool, err := InitPostgres(rootCtx, cfg)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+
 	if cfg.AutoMigrate {
 		logger.Info("content: applying migrations")
 		if err := RunMigrateUp(rootCtx, cfg); err != nil {
 			return fmt.Errorf("migrate up: %w", err)
 		}
 	}
-
-	pool, err := InitPostgres(rootCtx, cfg)
-	if err != nil {
-		return err
-	}
-	defer pool.Close()
 
 	blobs, err := InitBlobStore(cfg)
 	if err != nil {
