@@ -9,8 +9,8 @@ the browser fetches compact binary artifacts instead of 100+ MB ASCII files.
 
 ```
 andrey/
-├── backend/            # Go 1.27.3 microservices (gateway, catalog, content, auth,
-│                       #   twofa, passkey, mesh, upload, asset)
+├── backend/            # Go 1.27.4 microservices (gateway, catalog, content, auth,
+│                       #   twofa, passkey, mesh, upload, asset, audit)
 ├── frontend/           # Vite + React 19 SPA, Feature-Sliced (TanStack Router + react-three-fiber)
 ├── desktop/            # Electron desktop shell around the production SPA
 ├── ops/                # deployment + observability config (Prometheus, …)
@@ -41,7 +41,7 @@ See [`frontend/README.md`](frontend/README.md) and
 
 ### Backend (`backend/`)
 
-Go **1.27.3** multi-module workspace (`go.work`, 12 modules). Services:
+Go **1.27.4** multi-module workspace (`go.work`, 12 modules). Services:
 
 | Service           | Purpose                                                       | Network            |
 | ----------------- | ------------------------------------------------------------- | ------------------ |
@@ -56,7 +56,7 @@ Go **1.27.3** multi-module workspace (`go.work`, 12 modules). Services:
 | [`asset-service`](backend/services/asset-service/README.md)     | Binary artifact server (Range / ETag / immutable cache)       | `:8081` (via gw)          |
 | [`audit-service`](backend/services/audit-service/README.md)     | Append-only journal + capture triggers + checkpoint digests    | gRPC `:9009` (internal)   |
 
-Persistence: PostgreSQL 17 + Redis 8 Streams + local FS blob store
+Persistence: PostgreSQL 18.7 + Redis 8.12.0 Streams + local FS blob store
 (S3-ready behind `BlobStore`). The mesh-worker container ships `gltfpack`
 (built from `zeux/meshoptimizer`) for meshopt / KTX2 / LOD encoding.
 
@@ -93,13 +93,16 @@ Implemented across both sides; some are opt-in until both halves are wired:
 
 | Half | Runtime | Pinned where |
 | --- | --- | --- |
-| Backend | **Go 1.27.3** | `backend/go.work` + all 12 `go.mod` files; `golang:1.27.3-alpine` in every service Dockerfile |
-| Frontend | **Node 26 + Yarn 4** (`packageManager`, via corepack), Vite 8, React 19, TypeScript strict | `frontend/package.json` |
-| Datastores | PostgreSQL 17, Redis 8 | `docker-compose.yml` |
+| Backend | **Go 1.27.4** | `backend/go.work` + all 12 `go.mod` files; `golang:1.27.4-alpine` in every service Dockerfile |
+| Frontend | **Node 26 + Yarn 4.18.1** (via corepack), Vite 8.4, React 19.3, TypeScript 7.0.2 | `frontend/package.json` |
+| Desktop | **Electron 45.5.0**, electron-builder 26.18.1, TypeScript 7.0.2, Yarn 4.18.1 | `desktop/package.json` |
+| Datastores | PostgreSQL 18.7, Redis 8.12.0 | `docker-compose.yml` |
 
 The backend's full pinned-dependency matrix, per-module breakdown, and the
 upgrade procedure live in
 [`backend/README.md#toolchain--dependencies`](backend/README.md#toolchain--dependencies).
+The 2026-11-30 backend refresh updates `go-redis/v9` to **v9.24.1** across
+all five modules that require it; Go remains at 1.27.4.
 
 ## Development
 
@@ -109,8 +112,9 @@ Frontend and backend run independently.
 # Backend (from backend/)
 make compose-up      # docker compose: postgres, redis, prometheus, all services
 make build           # binaries to backend/bin/
-make test            # go test -race -shuffle=on across all 11 modules
-make lint            # golangci-lint across all 11 modules
+make test            # go test -race -shuffle=on across all 12 modules
+make lint            # golangci-lint across all 12 modules
+make check           # fmt + tidy drift + vet + lint + race tests + vulnerability scan
 
 # Frontend (from frontend/)
 yarn dev             # :3000, /api proxied to the gateway on :8080
