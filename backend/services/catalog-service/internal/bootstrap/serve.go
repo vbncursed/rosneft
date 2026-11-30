@@ -11,7 +11,7 @@ import (
 	"github.com/vbncursed/rosneft/backend/services/catalog-service/internal/config"
 )
 
-// RunServe is the full lifecycle of `catalog serve`: migrations → pool →
+// RunServe is the full lifecycle of `catalog serve`: pool → migrations →
 // service → gRPC server → listen → graceful shutdown.
 func RunServe(ctx context.Context, cfg config.Config) error {
 	logger := InitLogger(cfg)
@@ -20,18 +20,18 @@ func RunServe(ctx context.Context, cfg config.Config) error {
 	rootCtx, stop := signal.NotifyContext(ctx, syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 
+	pool, err := InitPostgres(rootCtx, cfg)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+
 	if cfg.AutoMigrate {
 		logger.Info("catalog: applying migrations")
 		if err := RunMigrateUp(rootCtx, cfg); err != nil {
 			return fmt.Errorf("migrate up: %w", err)
 		}
 	}
-
-	pool, err := InitPostgres(rootCtx, cfg)
-	if err != nil {
-		return err
-	}
-	defer pool.Close()
 
 	svc := InitService(InitStorage(pool))
 

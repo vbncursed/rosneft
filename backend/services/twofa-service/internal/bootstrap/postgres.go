@@ -6,6 +6,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/vbncursed/rosneft/backend/pkg/healthz"
 	"github.com/vbncursed/rosneft/backend/services/twofa-service/internal/config"
 )
 
@@ -15,7 +16,7 @@ func InitPostgres(ctx context.Context, cfg config.Config) (*pgxpool.Pool, error)
 	if err != nil {
 		return nil, fmt.Errorf("bootstrap: pgxpool.New: %w", err)
 	}
-	if err := pool.Ping(ctx); err != nil {
+	if err := healthz.WaitForStartup(ctx, pool.Ping); err != nil {
 		pool.Close()
 		return nil, fmt.Errorf("bootstrap: pool ping: %w", err)
 	}

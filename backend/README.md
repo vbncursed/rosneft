@@ -34,6 +34,7 @@ for the full pinned-version matrix.
 | `mesh-service`    | OBJ → GLB + meshopt + KTX2 + LOD (`mesh-api` + `mesh-worker`)    | gRPC `:9002`   | —                  | 2 gRPC        |
 | `upload-service`  | Resumable chunked uploads (gRPC streaming)                       | gRPC `:9003`   | —                  | 5 gRPC        |
 | `asset-service`   | Binary artifact server (Range / ETag / immutable cache)          | HTTP `:8081`   | (via gw proxy)     | 2 HTTP + health |
+| `audit-service`   | Append-only journal + capture triggers + checkpoint digests       | gRPC `:9009`   | —                  | gRPC          |
 
 Per-service READMEs: [gateway](services/gateway-service/README.md) ·
 [catalog](services/catalog-service/README.md) ·
@@ -43,10 +44,11 @@ Per-service READMEs: [gateway](services/gateway-service/README.md) ·
 [passkey](services/passkey-service/README.md) ·
 [mesh](services/mesh-service/README.md) ·
 [upload](services/upload-service/README.md) ·
-[asset](services/asset-service/README.md).
+[asset](services/asset-service/README.md) ·
+[audit](services/audit-service/README.md).
 
 `gateway` is the only service published on the host. `catalog`, `content`,
-`auth`, `twofa`, `passkey`, `mesh-api`, `upload`, and `asset` bind to the
+`auth`, `twofa`, `passkey`, `mesh-api`, `upload`, `asset`, and `audit` bind to the
 internal Compose network only — their ports are reachable from sibling services
 by service name (`catalog:9001`, `content:9007`, `auth:9004`, `passkey:9008`, …)
 but not from the host.
@@ -94,7 +96,8 @@ backend/
     ├── passkey-service/  # WebAuthn passkeys (cmd/passkey)
     ├── mesh-service/     # cmd/mesh-api + cmd/mesh-worker
     ├── upload-service/   # chunked uploads (cmd/upload)
-    └── asset-service/    # blob server (cmd/asset)
+    ├── asset-service/    # blob server (cmd/asset)
+    └── audit-service/    # append-only audit journal (cmd/audit)
 ```
 
 ## Toolchain & dependencies
@@ -148,7 +151,7 @@ for m in pkg proto services/*; do (cd $m && GOWORK=off go list -m -u \
 | `github.com/spf13/viper` | v1.21.0 | all services | Layered config (flag > env > default) |
 | `github.com/jackc/pgx/v5` | v5.13.0 | pkg, auth, audit, catalog, content, passkey, twofa | Postgres driver + pool |
 | `github.com/pressly/goose/v3` | v3.30.2 | auth, audit, catalog, content, passkey, twofa | Embedded SQL migrations |
-| `github.com/redis/go-redis/v9` | v9.24.0 | pkg, auth, mesh, passkey, twofa | Streams (mesh) / sessions / ceremony + rate-limit state |
+| `github.com/redis/go-redis/v9` | v9.24.1 | pkg, auth, mesh, passkey, twofa | Streams (mesh) / sessions / ceremony + rate-limit state |
 | `github.com/prometheus/client_golang` | v1.25.0 | pkg, auth, mesh, twofa, upload | `/metrics` exposition |
 | `github.com/gojuno/minimock/v3` | v3.4.7 | all services (test) | Generated interface mocks |
 | `github.com/stretchr/testify` | v1.12.1 | all (test) | `suite` grouping only |
@@ -172,6 +175,12 @@ build incompatibility that kept Goose v3.30.0 on interpolate v0.0.2.
 | `mesh-service` | `qmuntal/gltf` v0.29.0 (GLB writer) |
 | `upload-service` | — |
 | `asset-service` | — (does not import `proto`; HTTP-only) |
+
+### 2026-11-30 refresh (Go modules)
+
+Updated `go-redis/v9` from v9.24.0 to v9.24.1 in every module that uses it.
+Checked existing direct and indirect requirements in all 12 modules against
+their latest versions; the remaining requirements and Go 1.27.4 stay unchanged.
 
 ### 2026-11-27 refresh (Go modules)
 
