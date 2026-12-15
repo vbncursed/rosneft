@@ -22,8 +22,8 @@
   },
   "devDependencies": {
     "@electron/osx-sign": "2.7.2",
-    "@types/node": "^24.19.4",
-    "electron": "45.6.2",
+    "@types/node": "^24.19.5",
+    "electron": "45.7.0",
     "electron-builder": "26.18.0",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
