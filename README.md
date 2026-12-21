@@ -32,8 +32,10 @@ entities → shared`) and built against the Claude Design project
 pages and the territory viewer: converted GLBs rendered through
 `@react-three/fiber`/`@react-three/drei` with progressive LOD, an in-scene
 gizmo, placements, a saved measurement tool, equirect panoramas and PDF
-overlays. Self-hosts the Draco and Basis decoders and pdf.js under `public/`,
-along with the PWA shell (`sw.js`, `offline.html`, the manifest). It was
+overlays. Self-hosts the Draco and Basis decoders and PDF.js under `public/`,
+along with the PWA shell (`sw.js`, `offline.html`, the manifest).
+The [prebuilt PDF.js distribution](frontend/public/pdfjs) is marked as
+third-party so GitHub omits it from the repository language breakdown. It was
 `frontend-v2/` until 2026-09-17, when it replaced the previous SPA.
 
 See [`frontend/README.md`](frontend/README.md) and
