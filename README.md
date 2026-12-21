@@ -94,8 +94,8 @@ Implemented across both sides; some are opt-in until both halves are wired:
 | Half | Runtime | Pinned where |
 | --- | --- | --- |
 | Backend | **Go 1.27.5** | `backend/go.work` + all 12 `go.mod` files; `golang:1.27.5-alpine` in every service Dockerfile |
-| Frontend | **Node 26 + Yarn 4.18.1** (via corepack), Vite 8.4, React 19.3, TypeScript 7.0.2 | `frontend/package.json` |
-| Desktop | **Electron 45.5.0**, electron-builder 26.18.1, TypeScript 7.0.2, Yarn 4.18.1 | `desktop/package.json` |
+| Frontend | **Node 26 + Yarn 4.18.1** (via corepack), Vite 8.4.4, React 19.3.1, TypeScript 7.1.2 | `frontend/package.json` |
+| Desktop | **Electron 45.8.2**, electron-builder 26.18.1, TypeScript 7.1.2, Yarn 4.18.1 | `desktop/package.json` |
 | Datastores | PostgreSQL 18.7, Redis 8.12.0 | `docker-compose.yml` |
 
 The backend's full pinned-dependency matrix, per-module breakdown, and the

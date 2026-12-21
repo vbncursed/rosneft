@@ -155,15 +155,15 @@ Go **1.27.5** (`go 1.27.5` in `go.mod`; image `golang:1.27.5-alpine`).
 
 | Module | Version | Role |
 | --- | --- | --- |
-| `github.com/go-webauthn/webauthn` | v0.18.1 | WebAuthn ceremony + assertion verification |
-| `github.com/jackc/pgx/v5` | v5.11.0 | Postgres driver / pool |
-| `github.com/pressly/goose/v3` | v3.30.0 | Embedded migrations |
-| `github.com/redis/go-redis/v9` | v9.21.0 | Ceremony state (DB 3) |
+| `github.com/go-webauthn/webauthn` | v0.18.2 | WebAuthn ceremony + assertion verification |
+| `github.com/jackc/pgx/v5` | v5.13.0 | Postgres driver / pool |
+| `github.com/pressly/goose/v3` | v3.30.2 | Embedded migrations |
+| `github.com/redis/go-redis/v9` | v9.24.1 | Ceremony state (DB 3) |
 | `github.com/spf13/cobra` | v1.10.2 | CLI |
 | `github.com/spf13/viper` | v1.21.0 | Layered config |
-| `google.golang.org/grpc` | v1.82.1 | Transport |
+| `google.golang.org/grpc` | v1.86.0 | Transport |
 | `github.com/gojuno/minimock/v3` | v3.5.0 | Interface mocks (test) |
-| `github.com/stretchr/testify` | v1.11.1 | Suite grouping (test) |
+| `github.com/stretchr/testify` | v1.12.1 | Suite grouping (test) |
 | `gotest.tools/v3` | v3.5.2 | Assertions (test) |
 | `backend/pkg`, `backend/proto` | workspace | Shared libs + generated stubs |
 

@@ -188,7 +188,7 @@ All env vars are prefixed `MESH_`. Defaults shown.
 Redis required:
 
 ```bash
-docker run -d --name redis -p 6379:6379 redis:8
+docker run -d --name redis -p 6379:6379 redis:8.12.0
 ```
 
 Then from `backend/`:
@@ -237,14 +237,14 @@ for the repo-wide matrix and the upgrade procedure.
 | Module | Version | Role |
 | --- | --- | --- |
 | `github.com/gojuno/minimock/v3` | v3.5.0 | Generated interface mocks (test) |
-| `github.com/prometheus/client_golang` | v1.24.1 | Prometheus `/metrics` exposition |
-| `github.com/qmuntal/gltf` | v0.28.0 | glTF 2.0 / GLB encoder |
-| `github.com/redis/go-redis/v9` | v9.21.0 | Conversion job queue (Streams) |
+| `github.com/prometheus/client_golang` | v1.25.0 | Prometheus `/metrics` exposition |
+| `github.com/qmuntal/gltf` | v0.29.0 | glTF 2.0 / GLB encoder |
+| `github.com/redis/go-redis/v9` | v9.24.1 | Conversion job queue (Streams) |
 | `github.com/spf13/cobra` | v1.10.2 | CLI root command / flag definitions |
 | `github.com/spf13/viper` | v1.21.0 | Layered config (flag > env > default) |
-| `github.com/stretchr/testify` | v1.11.1 | `suite` grouping only (test) |
+| `github.com/stretchr/testify` | v1.12.1 | `suite` grouping only (test) |
 | `github.com/vbncursed/rosneft/backend/pkg` | v0.0.0 | Workspace module — shared libs (`replace` → `../../pkg`) |
 | `github.com/vbncursed/rosneft/backend/proto` | v0.0.0 | Workspace module — generated gRPC stubs (`replace` → `../../proto`) |
-| `google.golang.org/grpc` | v1.82.1 | gRPC transport |
-| `google.golang.org/protobuf` | v1.36.11 | Generated protobuf message runtime |
+| `google.golang.org/grpc` | v1.86.0 | gRPC transport |
+| `google.golang.org/protobuf` | v1.36.12 | Generated protobuf message runtime |
 | `gotest.tools/v3` | v3.5.2 | `assert` — the actual assertions (test) |
