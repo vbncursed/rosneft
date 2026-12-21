@@ -4,6 +4,11 @@ import { afterEach } from "vitest";
 
 afterEach(cleanup);
 
+// fireEvent dispatches pointer events without registering an active pointer in jsdom.
+// Tests dispatch moves and releases directly, so no capture routing is needed.
+Element.prototype.setPointerCapture = () => {};
+Element.prototype.releasePointerCapture = () => {};
+
 // jsdom 30 still ships <dialog> without showModal/close. The components use the
 // native element on purpose — it is what gives a real browser the focus trap and
 // the inert background — so the tests get the smallest shim that models `open`

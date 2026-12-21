@@ -188,14 +188,14 @@ through the higher-level service tests.
 
 ## Toolchain & dependencies
 
-Go **1.27.4** — `go 1.27.4` in `go.mod`, build stage `golang:1.27.4-alpine`.
+Go **1.27.5** — `go 1.27.5` in `go.mod`, build stage `golang:1.27.5-alpine`.
 Versions are pinned identically across every module in the workspace; see
 [`backend/README.md#toolchain--dependencies`](../../README.md#toolchain--dependencies)
 for the repo-wide matrix and the upgrade procedure.
 
 | Module | Version | Role |
 | --- | --- | --- |
-| `github.com/gojuno/minimock/v3` | v3.4.7 | Generated interface mocks (test) |
+| `github.com/gojuno/minimock/v3` | v3.5.0 | Generated interface mocks (test) |
 | `github.com/jackc/pgx/v5` | v5.11.0 | Postgres driver + connection pool |
 | `github.com/pressly/goose/v3` | v3.30.0 | Embedded SQL migrations |
 | `github.com/spf13/cobra` | v1.10.2 | CLI root command / flag definitions |

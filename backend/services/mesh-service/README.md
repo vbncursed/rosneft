@@ -229,14 +229,14 @@ OBJ parser benchmarks: ~5 allocs/op, ~260–330 MB/s on Apple M3.
 
 ## Toolchain & dependencies
 
-Go **1.27.4** — `go 1.27.4` in `go.mod`, build stage `golang:1.27.4-alpine`.
+Go **1.27.5** — `go 1.27.5` in `go.mod`, build stage `golang:1.27.5-alpine`.
 Versions are pinned identically across every module in the workspace; see
 [`backend/README.md#toolchain--dependencies`](../../README.md#toolchain--dependencies)
 for the repo-wide matrix and the upgrade procedure.
 
 | Module | Version | Role |
 | --- | --- | --- |
-| `github.com/gojuno/minimock/v3` | v3.4.7 | Generated interface mocks (test) |
+| `github.com/gojuno/minimock/v3` | v3.5.0 | Generated interface mocks (test) |
 | `github.com/prometheus/client_golang` | v1.24.1 | Prometheus `/metrics` exposition |
 | `github.com/qmuntal/gltf` | v0.28.0 | glTF 2.0 / GLB encoder |
 | `github.com/redis/go-redis/v9` | v9.21.0 | Conversion job queue (Streams) |

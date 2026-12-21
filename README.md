@@ -9,7 +9,7 @@ the browser fetches compact binary artifacts instead of 100+ MB ASCII files.
 
 ```
 andrey/
-├── backend/            # Go 1.27.4 microservices (gateway, catalog, content, auth,
+├── backend/            # Go 1.27.5 microservices (gateway, catalog, content, auth,
 │                       #   twofa, passkey, mesh, upload, asset, audit)
 ├── frontend/           # Vite + React 19 SPA, Feature-Sliced (TanStack Router + react-three-fiber)
 ├── desktop/            # Electron desktop shell around the production SPA
@@ -41,7 +41,7 @@ See [`frontend/README.md`](frontend/README.md) and
 
 ### Backend (`backend/`)
 
-Go **1.27.4** multi-module workspace (`go.work`, 12 modules). Services:
+Go **1.27.5** multi-module workspace (`go.work`, 12 modules). Services:
 
 | Service           | Purpose                                                       | Network            |
 | ----------------- | ------------------------------------------------------------- | ------------------ |
@@ -93,7 +93,7 @@ Implemented across both sides; some are opt-in until both halves are wired:
 
 | Half | Runtime | Pinned where |
 | --- | --- | --- |
-| Backend | **Go 1.27.4** | `backend/go.work` + all 12 `go.mod` files; `golang:1.27.4-alpine` in every service Dockerfile |
+| Backend | **Go 1.27.5** | `backend/go.work` + all 12 `go.mod` files; `golang:1.27.5-alpine` in every service Dockerfile |
 | Frontend | **Node 26 + Yarn 4.18.1** (via corepack), Vite 8.4, React 19.3, TypeScript 7.0.2 | `frontend/package.json` |
 | Desktop | **Electron 45.5.0**, electron-builder 26.18.1, TypeScript 7.0.2, Yarn 4.18.1 | `desktop/package.json` |
 | Datastores | PostgreSQL 18.7, Redis 8.12.0 | `docker-compose.yml` |
@@ -101,8 +101,6 @@ Implemented across both sides; some are opt-in until both halves are wired:
 The backend's full pinned-dependency matrix, per-module breakdown, and the
 upgrade procedure live in
 [`backend/README.md#toolchain--dependencies`](backend/README.md#toolchain--dependencies).
-The 2026-11-30 backend refresh updates `go-redis/v9` to **v9.24.1** across
-all five modules that require it; Go remains at 1.27.4.
 
 ## Development
 
