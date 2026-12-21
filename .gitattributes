@@ -1,2 +1,5 @@
 # Prebuilt third-party PDF.js distribution.
 /frontend/public/pdfjs/** linguist-vendored
+
+# Include generated Go files in the language statistics.
+*.go -linguist-generated
