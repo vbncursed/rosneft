@@ -34,7 +34,7 @@ request to `undefined/api/...` and warns about nothing; production is
 single-origin behind nginx, the desktop shell behind its loopback proxy.
 
 **Use yarn, never npm** — including version lookups (`yarn npm info <pkg> --fields version`).
-`packageManager` in `package.json` pins Yarn 4.18.1. Run `corepack enable` once
+`packageManager` in `package.json` pins Yarn 4.19.0. Run `corepack enable` once
 to make that version available. `.yarnrc.yml` keeps the `node_modules` linker.
 The `node_modules` linker stays: TypeScript 7 cannot resolve through PnP (checked 2026-10-19, see `../docs/superpowers/plans/2026-10-19-yarn-pnp.md`).
 

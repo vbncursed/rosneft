@@ -38,5 +38,5 @@
     "node-gyp@npm:^12.2.0": "patch:node-gyp@npm%3A12.4.0#~/patches/node-gyp-tar8.patch",
     "node-gyp@npm:latest": "patch:node-gyp@npm%3A13.1.0#~/patches/node-gyp-tar8.patch"
   },
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.19.0"
 }
