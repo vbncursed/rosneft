@@ -90,6 +90,6 @@ for the repo-wide matrix and the upgrade procedure.
 | `github.com/gojuno/minimock/v3` | v3.5.0 | Generated interface mocks (test) |
 | `github.com/spf13/cobra` | v1.10.2 | CLI root command / flag definitions |
 | `github.com/spf13/viper` | v1.21.0 | Layered config (flag > env > default) |
-| `github.com/stretchr/testify` | v1.11.1 | `suite` grouping only (test) |
+| `github.com/stretchr/testify` | v1.12.1 | `suite` grouping only (test) |
 | `github.com/vbncursed/rosneft/backend/pkg` | v0.0.0 | Workspace module — shared libs (`replace` → `../../pkg`) |
 | `gotest.tools/v3` | v3.5.2 | `assert` — the actual assertions (test) |

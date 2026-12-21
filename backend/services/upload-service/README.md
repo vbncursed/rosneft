@@ -117,11 +117,11 @@ for the repo-wide matrix and the upgrade procedure.
 | Module | Version | Role |
 | --- | --- | --- |
 | `github.com/gojuno/minimock/v3` | v3.5.0 | Generated interface mocks (test) |
-| `github.com/prometheus/client_golang` | v1.24.1 | Prometheus `/metrics` exposition |
+| `github.com/prometheus/client_golang` | v1.25.0 | Prometheus `/metrics` exposition |
 | `github.com/spf13/cobra` | v1.10.2 | CLI root command / flag definitions |
 | `github.com/spf13/viper` | v1.21.0 | Layered config (flag > env > default) |
-| `github.com/stretchr/testify` | v1.11.1 | `suite` grouping only (test) |
+| `github.com/stretchr/testify` | v1.12.1 | `suite` grouping only (test) |
 | `github.com/vbncursed/rosneft/backend/pkg` | v0.0.0 | Workspace module — shared libs (`replace` → `../../pkg`) |
 | `github.com/vbncursed/rosneft/backend/proto` | v0.0.0 | Workspace module — generated gRPC stubs (`replace` → `../../proto`) |
-| `google.golang.org/grpc` | v1.82.1 | gRPC transport |
+| `google.golang.org/grpc` | v1.86.0 | gRPC transport |
 | `gotest.tools/v3` | v3.5.2 | `assert` — the actual assertions (test) |

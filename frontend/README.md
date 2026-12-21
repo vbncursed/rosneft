@@ -1,7 +1,7 @@
 # frontend
 
 The SPA — served in production by nginx and embedded in the desktop shell.
-Vite 8 + React 19 + TypeScript 7, Tailwind 4, laid out Feature-Sliced. It was
+Vite 8.4.4 + React 19.3.1 + TypeScript 7.1.2, Tailwind 4.3.5, laid out Feature-Sliced. It was
 `frontend-v2/` (the redesign) until 2026-09-17, when it replaced the previous
 app and took over its directory. It is built against the Claude Design project
 `Design System.dc.html` — that document, not this code, is the source of truth
@@ -34,8 +34,8 @@ request to `undefined/api/...` and warns about nothing; production is
 single-origin behind nginx, the desktop shell behind its loopback proxy.
 
 **Use yarn, never npm** — including version lookups (`yarn npm info <pkg> --fields version`).
-Yarn 4, the release pinned by `packageManager` in `package.json`; `corepack enable`
-once and `yarn` resolves to it. `.yarnrc.yml` keeps the `node_modules` linker.
+`packageManager` in `package.json` pins Yarn 4.18.1. Run `corepack enable` once
+to make that version available. `.yarnrc.yml` keeps the `node_modules` linker.
 The `node_modules` linker stays: TypeScript 7 cannot resolve through PnP (checked 2026-10-19, see `../docs/superpowers/plans/2026-10-19-yarn-pnp.md`).
 
 ## What is here

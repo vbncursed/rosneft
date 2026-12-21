@@ -9,9 +9,9 @@ of 100+ MB ASCII files.
 
 - **Go 1.27.5** — modern stdlib (`slices`, `maps`, `cmp`, `slog`, `errors.AsType`, `wg.Go`, `strings.SplitSeq`)
 - **gRPC** — internal service-to-service
-- **REST + OpenAPI 3.2** — gateway → frontend (schema-first, `oapi-codegen` generates Go server stubs; frontend generates TS client from the same spec)
-- **PostgreSQL 18** — catalog + auth persistence (shared instance, separate tables / goose version table)
-- **Redis 8** — async conversion job queue (Streams) + auth sessions (opaque tokens, DB 1)
+- **REST + OpenAPI 3.2.0** — gateway → frontend (schema-first, `oapi-codegen` generates Go server stubs; frontend generates TS client from the same spec)
+- **PostgreSQL 18.7** — catalog + auth persistence (shared instance, separate tables / goose version table)
+- **Redis 8.12.0** — async conversion job queue (Streams) + auth sessions (opaque tokens, DB 1)
 - **Auth** — argon2id passwords, TOTP 2FA, WebAuthn passkeys, multi-role RBAC, opaque Redis sessions (`auth-service` + `twofa-service` + `passkey-service`)
 - **Local FS** — blob storage behind `BlobStore` interface (S3-ready)
 - **Cobra + Viper** — CLI / config (flag > env > file > default)
@@ -117,8 +117,8 @@ whatever ≥1.27.5 toolchain is installed. Bump procedure:
 
 ```bash
 # 1. bump the language version everywhere
-sed -i '' 's/^go 1\.27\.2$/go 1.27.X/' go.work pkg/go.mod proto/go.mod services/*/go.mod
-sed -i '' 's/golang:1\.27\.2-alpine/golang:1.27.X-alpine/' services/*/Dockerfile*
+sed -i '' 's/^go 1\.27\.5$/go 1.27.X/' go.work pkg/go.mod proto/go.mod services/*/go.mod
+sed -i '' 's/golang:1\.27\.5-alpine/golang:1.27.X-alpine/' services/*/Dockerfile*
 # 2. refresh dependencies per module
 for m in pkg proto services/*; do (cd $m && GOWORK=off go get -u ./... && GOWORK=off go mod tidy); done
 # 3. deps used only by `//go:build integration` files (testcontainers) are NOT
@@ -176,6 +176,13 @@ build incompatibility that kept Goose v3.30.0 on interpolate v0.0.2.
 | `mesh-service` | `qmuntal/gltf` v0.29.0 (GLB writer) |
 | `upload-service` | — |
 | `asset-service` | — (does not import `proto`; HTTP-only) |
+
+### 2026-12-21 refresh (Go modules and toolchain)
+
+Updated Go to 1.27.5 across the workspace, all 12 modules and all service
+build stages. The CI lint pin moved to golangci-lint v2.16.0. Module updates
+include gRPC v1.86.0, kin-openapi v0.154.0, oapi-codegen/runtime v1.10.0,
+minimock v3.5.0 and golang.org/x/crypto v0.62.0.
 
 ### 2026-11-30 refresh (Go modules)
 
@@ -242,7 +249,7 @@ older application SHA.
 | `prom/prometheus` | v3.15.0 → **v3.15.1** (also the `PROMTOOL` image in `ops/Makefile`) |
 | `prom/alertmanager` | v0.34.1 → **v0.34.2** |
 
-`postgres` 18.6, `golang` 1.27.4-alpine and `node` 26-alpine are already the newest tags on Docker Hub.
+`postgres` 18.6, `golang` 1.27.4-alpine and `node` 26-alpine were the pins at the time of this refresh.
 `debian:12-slim` and the distroless `*-debian12` images stay on Debian 12 (the gltfpack build and the
 mesh-worker runtime must share a glibc).
 
@@ -271,9 +278,6 @@ workspace off. `make -C backend check` is green on all 12 modules.
 | `golang.org/x/crypto` / `x/sync` / `x/image` | 0.57.0 → **0.58.0** / 0.23.0 → **0.24.0** / 0.46.0 → **0.47.0** | |
 | OpenAPI spec | 3.0.3 → **3.2.0** | `api/openapi.yaml`. 3.1+ has no `nullable`: the seven uses became `type: [T, "null"]`. Changing the version line alone makes oapi-codegen drop the pointer silently (`groupId` turned from `*int64` into `int64`); with the type lists the regenerated stubs differ only in comments. `spec_test.go` pins the version and the null type on `/openapi.json` |
 
-golangci-lint 2.15.0 (CI pin), buf 1.74.0, oapi-codegen 2.8.1, minimock 3.4.7 and the
-protoc plugins (BSR remote, protoc-gen-go 1.36.12) are the latest releases; govulncheck is unpinned.
-Go 1.27.4 is the newest stable toolchain.
 Dependencies were upgraded by name per module, as in the 2026-09-29 section
 below, this time with every `Require` entry of `go.mod` at `@latest`, indirect
 ones included.

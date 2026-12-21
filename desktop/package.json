@@ -22,15 +22,21 @@
   },
   "devDependencies": {
     "@electron/osx-sign": "2.7.2",
-    "@types/node": "^24.19.4",
-    "electron": "45.6.2",
-    "electron-builder": "26.18.0",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
-    "oxlint-tsgolint": "7.0.2009",
-    "typescript": "7.0.2",
-    "vite": "^8.4.2",
+    "@types/node": "^24.19.5",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.1",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "typescript": "7.1.2",
+    "vite": "^8.4.4",
     "vitest": "5.1.2"
+  },
+  "resolutions": {
+    "app-builder-lib/tar": "^8.1.0",
+    "node-gyp/tar": "^8.1.0",
+    "node-gyp@npm:^12.2.0": "patch:node-gyp@npm%3A12.4.0#~/patches/node-gyp-tar8.patch",
+    "node-gyp@npm:latest": "patch:node-gyp@npm%3A13.1.0#~/patches/node-gyp-tar8.patch"
   },
   "packageManager": "yarn@4.18.1"
 }

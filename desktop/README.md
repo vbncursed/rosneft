@@ -12,7 +12,7 @@ Design: [`docs/superpowers/specs/2026-10-01-electron-desktop-design.md`](../docs
 
 ## Prerequisites
 
-- Node 26 and Yarn 4 (`corepack enable` picks the release `package.json` pins).
+- Node 26 and Yarn 4.18.1 (`corepack enable` picks the release `package.json` pins).
   `yarn install` in `desktop/` once. The `node_modules` linker stays: TypeScript 7 cannot resolve through PnP (checked 2026-10-19, see `../docs/superpowers/plans/2026-10-19-yarn-pnp.md`).
 - Nothing else. The CI runners build every installer type, `.deb` included,
   with what they ship.
@@ -42,6 +42,10 @@ dmg + zip (arm64 and x64), NSIS setup + portable (x64), AppImage + deb (x64).
 Passing `--mac --arm64` on the command line does **not** narrow the yml's arch
 list. A local dmg needs electron-builder's dmgbuild bundle, downloaded on first
 use; `CUSTOM_DMGBUILD_PATH` points it at a copy you already have.
+
+Yarn resolves `tar` to its patched 8.x line for electron-builder and node-gyp.
+The node-gyp patch adapts streamed header downloads to the tar 8 API. Remove
+the corresponding overrides as the upstream packages adopt tar 8.
 
 ## How offline works
 
@@ -131,11 +135,12 @@ Passwords and 2FA are unaffected.
 ## Installing an unsigned build
 
 Releases are on [GitHub](https://github.com/vbncursed/rosneft/releases),
-published by pushing a `desktop-v*` tag whose version matches `package.json`
-(the workflow refuses a mismatch before building):
+published by pushing a `desktop-v*` tag whose version matches `package.json`.
+After committing the new version, run from the repository root:
 
 ```bash
-git tag desktop-v0.3.0 && git push origin desktop-v0.3.0
+desktop_tag="desktop-v$(node -p "require('./desktop/package.json').version")"
+git tag "$desktop_tag" && git push origin "$desktop_tag"
 ```
 
 Builds are **not Apple- or Microsoft-signed**, and every OS will object. macOS

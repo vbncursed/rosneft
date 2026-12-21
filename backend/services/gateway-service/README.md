@@ -328,18 +328,18 @@ for the repo-wide matrix and the upgrade procedure.
 
 | Module | Version | Role |
 | --- | --- | --- |
-| `github.com/andybalholm/brotli` | v1.2.4 | Brotli response compression |
-| `github.com/getkin/kin-openapi` | v0.145.0 | OpenAPI 3 spec load + request validation |
-| `github.com/go-chi/chi/v5` | v5.3.1 | HTTP router |
+| `github.com/andybalholm/brotli` | v1.3.0 | Brotli response compression |
+| `github.com/getkin/kin-openapi` | v0.154.0 | OpenAPI 3 spec load + request validation |
+| `github.com/go-chi/chi/v5` | v5.5.0 | HTTP router |
 | `github.com/go-chi/cors` | v1.2.2 | CORS middleware |
 | `github.com/gojuno/minimock/v3` | v3.5.0 | Generated interface mocks (test) |
-| `github.com/oapi-codegen/runtime` | v1.9.0 | Runtime for the generated server stubs |
+| `github.com/oapi-codegen/runtime` | v1.10.0 | Runtime for the generated server stubs |
 | `github.com/samber/slog-chi` | v1.19.1 | slog request-logging middleware |
 | `github.com/spf13/cobra` | v1.10.2 | CLI root command / flag definitions |
 | `github.com/spf13/viper` | v1.21.0 | Layered config (flag > env > default) |
-| `github.com/stretchr/testify` | v1.11.1 | `suite` grouping only (test) |
+| `github.com/stretchr/testify` | v1.12.1 | `suite` grouping only (test) |
 | `github.com/vbncursed/rosneft/backend/pkg` | v0.0.0 | Workspace module — shared libs (`replace` → `../../pkg`) |
 | `github.com/vbncursed/rosneft/backend/proto` | v0.0.0 | Workspace module — generated gRPC stubs (`replace` → `../../proto`) |
-| `golang.org/x/sync` | v0.23.0 | `errgroup` — parallel scene-bundle fan-out |
-| `google.golang.org/grpc` | v1.82.1 | gRPC transport |
+| `golang.org/x/sync` | v0.25.0 | `errgroup` — parallel scene-bundle fan-out |
+| `google.golang.org/grpc` | v1.86.0 | gRPC transport |
 | `gotest.tools/v3` | v3.5.2 | `assert` — the actual assertions (test) |
