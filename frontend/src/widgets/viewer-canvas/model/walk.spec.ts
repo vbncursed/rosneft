@@ -601,14 +601,14 @@ describe("walking into real meshes", () => {
     }
   });
 
-  it("never walks through a 2 cm rail that the knee passes over, running at 0.1 s a frame from any start", () => {
-    for (const h of [0.55, 0.62, 0.69]) {
-      for (const z0 of [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3]) {
-        const p = walkFor(site(block(h, 0.02, -1.05)), go({ forward: 1, boost: true }), 30, 0.1, z0);
-        // Stops at the near face, or a float short of it: a step can land exactly on the face.
-        expect(p.position.z, `rail ${h} m from z ${z0}`).toBeGreaterThan(-1.05 - 1e-6);
-      }
-    }
+  const railCases = [0.55, 0.62, 0.69].flatMap((height) =>
+    [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3].map((startZ) => ({ height, startZ })),
+  );
+
+  it.each(railCases)("stops at a 2 cm rail ($height m high) when running from z=$startZ", ({ height, startZ }) => {
+    const p = walkFor(site(block(height, 0.02, -1.05)), go({ forward: 1, boost: true }), 30, 0.1, startZ);
+    // Stops at the near face, or a float short of it: a step can land exactly on the face.
+    expect(p.position.z).toBeGreaterThan(-1.05 - 1e-6);
   });
 
   /** A ramp rising towards -z from the floor's edge at z = 0, its top at `deg`. */
@@ -673,14 +673,13 @@ describe("walking into real meshes", () => {
     expect(up(1.05).position.z).toBeGreaterThan(-1.05);
   });
 
-  it("eased: never walks through a 2 cm rail the knee passes over, running at 0.1 s a frame from any start", () => {
-    for (const h of [0.55, 0.62, 0.69]) {
-      for (const z0 of [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3]) {
-        const p = walkFor(site(block(h, 0.02, -1.05)), easy({ forward: 1, boost: true }), 30, 0.1, z0);
-        expect(p.position.z, `rail ${h} m from z ${z0}`).toBeGreaterThan(-1.05 - 1e-6);
-      }
-    }
-  });
+  it.each(railCases)(
+    "eased: stops at a 2 cm rail ($height m high) when running from z=$startZ",
+    ({ height, startZ }) => {
+      const p = walkFor(site(block(height, 0.02, -1.05)), easy({ forward: 1, boost: true }), 30, 0.1, startZ);
+      expect(p.position.z).toBeGreaterThan(-1.05 - 1e-6);
+    },
+  );
 
   it("eased: stops short of a building and climbs ramps and stairs, walking and running", () => {
     expect(walkFor(site(block(6, 4, -1.05)), easy({ forward: 1 }), 120, 1 / 60).position.z).toBeGreaterThan(

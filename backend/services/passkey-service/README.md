@@ -151,7 +151,7 @@ internal/
 
 ## Toolchain & dependencies
 
-Go **1.27.4** (`go 1.27.4` in `go.mod`; image `golang:1.27.4-alpine`).
+Go **1.27.5** (`go 1.27.5` in `go.mod`; image `golang:1.27.5-alpine`).
 
 | Module | Version | Role |
 | --- | --- | --- |
@@ -162,7 +162,7 @@ Go **1.27.4** (`go 1.27.4` in `go.mod`; image `golang:1.27.4-alpine`).
 | `github.com/spf13/cobra` | v1.10.2 | CLI |
 | `github.com/spf13/viper` | v1.21.0 | Layered config |
 | `google.golang.org/grpc` | v1.82.1 | Transport |
-| `github.com/gojuno/minimock/v3` | v3.4.7 | Interface mocks (test) |
+| `github.com/gojuno/minimock/v3` | v3.5.0 | Interface mocks (test) |
 | `github.com/stretchr/testify` | v1.11.1 | Suite grouping (test) |
 | `gotest.tools/v3` | v3.5.2 | Assertions (test) |
 | `backend/pkg`, `backend/proto` | workspace | Shared libs + generated stubs |

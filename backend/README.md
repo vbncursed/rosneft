@@ -7,7 +7,7 @@ of 100+ MB ASCII files.
 
 ## Stack
 
-- **Go 1.27.4** — modern stdlib (`slices`, `maps`, `cmp`, `slog`, `errors.AsType`, `wg.Go`, `strings.SplitSeq`)
+- **Go 1.27.5** — modern stdlib (`slices`, `maps`, `cmp`, `slog`, `errors.AsType`, `wg.Go`, `strings.SplitSeq`)
 - **gRPC** — internal service-to-service
 - **REST + OpenAPI 3.2** — gateway → frontend (schema-first, `oapi-codegen` generates Go server stubs; frontend generates TS client from the same spec)
 - **PostgreSQL 18** — catalog + auth persistence (shared instance, separate tables / goose version table)
@@ -17,8 +17,8 @@ of 100+ MB ASCII files.
 - **Cobra + Viper** — CLI / config (flag > env > file > default)
 - **gltfpack** (built from `zeux/meshoptimizer` in the worker image) — meshopt / KTX2 / LOD encoder
 
-Every module pins `go 1.27.4` and every service image builds from
-`golang:1.27.4-alpine`. See [Toolchain & dependencies](#toolchain--dependencies)
+Every module pins `go 1.27.5` and every service image builds from
+`golang:1.27.5-alpine`. See [Toolchain & dependencies](#toolchain--dependencies)
 for the full pinned-version matrix.
 
 ## Services
@@ -106,13 +106,14 @@ backend/
 
 | Where | Value |
 | --- | --- |
-| `go.work` + all 12 `go.mod` files | `go 1.27.4` |
-| every service `Dockerfile` build stage | `golang:1.27.4-alpine` |
+| `go.work` + all 12 `go.mod` files | `go 1.27.5` |
+| every service `Dockerfile` build stage | `golang:1.27.5-alpine` |
+| `.github/workflows/backend.yml` | golangci-lint v2.16.0 |
 | runtime images | `gcr.io/distroless/static` (all services except mesh-worker) |
 | `mesh-worker` runtime image | `gcr.io/distroless/cc-debian12:nonroot` (glibc + libstdc++ for `gltfpack`) |
 
 No `toolchain` directive is pinned — the `go` line is the floor, and CI/dev use
-whatever ≥1.27.4 toolchain is installed. Bump procedure:
+whatever ≥1.27.5 toolchain is installed. Bump procedure:
 
 ```bash
 # 1. bump the language version everywhere
@@ -145,7 +146,7 @@ for m in pkg proto services/*; do (cd $m && GOWORK=off go list -m -u \
 
 | Module | Version | Used by | Role |
 | --- | --- | --- | --- |
-| `google.golang.org/grpc` | v1.85.0 | all | Service-to-service transport |
+| `google.golang.org/grpc` | v1.86.0 | all | Service-to-service transport |
 | `google.golang.org/protobuf` | v1.36.12 | proto, auth, catalog, content, mesh | Generated message runtime |
 | `github.com/spf13/cobra` | v1.10.2 | all services | CLI root command |
 | `github.com/spf13/viper` | v1.21.0 | all services | Layered config (flag > env > default) |
@@ -153,7 +154,7 @@ for m in pkg proto services/*; do (cd $m && GOWORK=off go list -m -u \
 | `github.com/pressly/goose/v3` | v3.30.2 | auth, audit, catalog, content, passkey, twofa | Embedded SQL migrations |
 | `github.com/redis/go-redis/v9` | v9.24.1 | pkg, auth, mesh, passkey, twofa | Streams (mesh) / sessions / ceremony + rate-limit state |
 | `github.com/prometheus/client_golang` | v1.25.0 | pkg, auth, mesh, twofa, upload | `/metrics` exposition |
-| `github.com/gojuno/minimock/v3` | v3.4.7 | all services (test) | Generated interface mocks |
+| `github.com/gojuno/minimock/v3` | v3.5.0 | all services (test) | Generated interface mocks |
 | `github.com/stretchr/testify` | v1.12.1 | all (test) | `suite` grouping only |
 | `gotest.tools/v3` | v3.5.2 | all (test) | `assert` — the actual assertions |
 
@@ -166,10 +167,10 @@ build incompatibility that kept Goose v3.30.0 on interpolate v0.0.2.
 | --- | --- |
 | `pkg` | `alicebob/miniredis/v2` v2.41.0 (Redis tests) |
 | `proto` | — (grpc + protobuf only) |
-| `gateway-service` | `andybalholm/brotli` v1.3.0 · `getkin/kin-openapi` v0.153.0 · `go-chi/chi/v5` v5.5.0 · `go-chi/cors` v1.2.2 · `oapi-codegen/runtime` v1.9.1 · `samber/slog-chi` v1.19.1 · `golang.org/x/sync` v0.25.0 |
+| `gateway-service` | `andybalholm/brotli` v1.3.0 · `getkin/kin-openapi` v0.154.0 · `go-chi/chi/v5` v5.5.0 · `go-chi/cors` v1.2.2 · `oapi-codegen/runtime` v1.10.0 · `samber/slog-chi` v1.19.1 · `golang.org/x/sync` v0.25.0 |
 | `catalog-service` | — |
 | `content-service` | — |
-| `auth-service` | `golang.org/x/crypto` v0.59.0 (argon2id) |
+| `auth-service` | `golang.org/x/crypto` v0.62.0 (argon2id) |
 | `twofa-service` | `pquerna/otp` v1.5.0 (TOTP) |
 | `passkey-service` | `go-webauthn/webauthn` v0.18.2 |
 | `mesh-service` | `qmuntal/gltf` v0.29.0 (GLB writer) |
