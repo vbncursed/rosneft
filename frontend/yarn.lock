@@ -126,10 +126,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource-variable/geist@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource-variable/geist@npm:5.3.1"
-  checksum: 10c0/ece06014113901c9e8d2a7cbd6325459596647f1f2b69c824073591c38312ad18cac80d3bf3c57178931e1b90ce07e6b0dd72e72c80eb2edb5b73a8e3fa30147
+"@fontsource-variable/geist@npm:^6.0.0":
+  version: 6.0.0
+  resolution: "@fontsource-variable/geist@npm:6.0.0"
+  checksum: 10c0/b84206ab9096527df82de9266df3017f7d8563f887ca41347e2ab3976c3aaaf14bdee0476d2553d7d31005fcdb9f7e3115db8c3dfc8d234af8cc1c9cb0b5b957
   languageName: node
   linkType: hard
 
@@ -2409,7 +2409,7 @@ __metadata:
   resolution: "frontend@workspace:."
   dependencies:
     "@fontsource-variable/fira-code": "npm:^5.3.1"
-    "@fontsource-variable/geist": "npm:^5.3.1"
+    "@fontsource-variable/geist": "npm:^6.0.0"
     "@github/webauthn-json": "npm:^2.1.1"
     "@hey-api/openapi-ts": "npm:0.0.0-next-20260930190945"
     "@react-three/drei": "npm:10.7.9"
