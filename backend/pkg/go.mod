@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/alicebob/miniredis/v2 v2.41.0
-	github.com/jackc/pgx/v5 v5.13.0
+	github.com/jackc/pgx/v5 v5.14.0
 	github.com/prometheus/client_golang v1.25.0
 	github.com/redis/go-redis/v9 v9.24.1
 	github.com/spf13/cobra v1.10.2
