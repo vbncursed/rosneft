@@ -119,10 +119,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource-variable/fira-code@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource-variable/fira-code@npm:5.3.1"
-  checksum: 10c0/22cc94c60095eaaa05a65146e89326617f1fba6f2cf8ca6a0d5ee59e73850ad7cb84977903cc0734336f348a65c6c4bb1e55ff99c4db2db1ecd7c1918450dea8
+"@fontsource-variable/fira-code@npm:^6.0.0":
+  version: 6.0.0
+  resolution: "@fontsource-variable/fira-code@npm:6.0.0"
+  checksum: 10c0/8e6929e229cdf5b7d46c50db8ab522c5039872953befdf69f57e77212ebc4551c3c3a0307cf361bf3a1a3b80584cb7b932b5b050979950efe671c6b273363b88
   languageName: node
   linkType: hard
 
@@ -2408,7 +2408,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "frontend@workspace:."
   dependencies:
-    "@fontsource-variable/fira-code": "npm:^5.3.1"
+    "@fontsource-variable/fira-code": "npm:^6.0.0"
     "@fontsource-variable/geist": "npm:^5.3.1"
     "@github/webauthn-json": "npm:^2.1.1"
     "@hey-api/openapi-ts": "npm:0.0.0-next-20260930190945"
